@@ -3,8 +3,23 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import { FormEvent, useState } from "react";
 export default function Contact() {
   const [sent, setSent] = useState(false);
-  function submit(e: FormEvent) {
+  function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    const message = [
+      "Hello Moulded Surface, I would like to request a quotation.",
+      `Name: ${formData.get("name")}`,
+      `Phone: ${formData.get("phone")}`,
+      `Email: ${formData.get("email")}`,
+      `Project: ${formData.get("projectType")}`,
+      `Details: ${formData.get("details")}`,
+    ].join("\n");
+
+    window.open(
+      `https://wa.me/918155050441?text=${encodeURIComponent(message)}`,
+      "_blank",
+      "noopener,noreferrer",
+    );
     setSent(true);
   }
   return (
@@ -15,18 +30,24 @@ export default function Contact() {
           <div>
             <h2 className="text-4xl">Let’s discuss your project</h2>
             <p className="mt-5 leading-7 text-zinc-600">
-              Use the form for a quotation or product enquiry. Replace the
-              sample contact details below with your actual business
-              information.
+              Share your requirements for a quotation or product enquiry. Our
+              team will help you choose the right solid-surface solution.
             </p>
             <div className="mt-8 space-y-5">
               <div className="flex gap-3">
                 <Phone className="text-brand-600" />
-                <span>+91 98765 43210</span>
+                <a href="tel:+918155050441" className="hover:text-brand-600">
+                  +91 81550 50441
+                </a>
               </div>
               <div className="flex gap-3">
                 <Mail className="text-brand-600" />
-                <span>info@mouldedsurface.com</span>
+                <a
+                  href="mailto:info@mouldedsurface.com"
+                  className="hover:text-brand-600"
+                >
+                  info@mouldedsurface.com
+                </a>
               </div>
               <div className="flex gap-3">
                 <MapPin className="text-brand-600" />
@@ -40,6 +61,8 @@ export default function Contact() {
                 Name
                 <input
                   required
+                  name="name"
+                  autoComplete="name"
                   className="mt-2 w-full rounded-lg border border-zinc-300 px-4 py-3 outline-none focus:border-brand-500"
                 />
               </label>
@@ -48,6 +71,8 @@ export default function Contact() {
                 <input
                   required
                   type="tel"
+                  name="phone"
+                  autoComplete="tel"
                   className="mt-2 w-full rounded-lg border border-zinc-300 px-4 py-3 outline-none focus:border-brand-500"
                 />
               </label>
@@ -57,12 +82,17 @@ export default function Contact() {
               <input
                 required
                 type="email"
+                name="email"
+                autoComplete="email"
                 className="mt-2 w-full rounded-lg border border-zinc-300 px-4 py-3 outline-none focus:border-brand-500"
               />
             </label>
             <label className="text-sm font-medium">
               Project type
-              <select className="mt-2 w-full rounded-lg border border-zinc-300 px-4 py-3 outline-none focus:border-brand-500">
+              <select
+                name="projectType"
+                className="mt-2 w-full rounded-lg border border-zinc-300 px-4 py-3 outline-none focus:border-brand-500"
+              >
                 <option>Kitchen countertop</option>
                 <option>Reception counter</option>
                 <option>Furniture</option>
@@ -74,6 +104,7 @@ export default function Contact() {
               Project details
               <textarea
                 required
+                name="details"
                 rows={5}
                 className="mt-2 w-full rounded-lg border border-zinc-300 px-4 py-3 outline-none focus:border-brand-500"
               />
@@ -83,8 +114,8 @@ export default function Contact() {
             </button>
             {sent && (
               <p className="rounded-lg bg-green-50 p-3 text-sm text-green-700">
-                Demo form submitted. Connect this form to your backend, email
-                service or CRM.
+                Your enquiry is ready in WhatsApp. Review the message and tap
+                send to contact our team.
               </p>
             )}
           </form>

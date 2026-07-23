@@ -18,6 +18,7 @@ export default function Products() {
                 <img
                   src={p.image}
                   alt={p.title}
+                  loading="lazy"
                   className="h-72 w-full object-cover"
                 />
                 <div className="p-6">
