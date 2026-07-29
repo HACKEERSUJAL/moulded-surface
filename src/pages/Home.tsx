@@ -163,7 +163,7 @@ function TestimonialsSection() {
   };
 
   return (
-    <section className="section-pad bg-zinc-950 text-white">
+    <section className="bg-zinc-950 py-10 text-white sm:py-12">
       <motion.div
         className="container-shell"
         variants={reveal}
@@ -171,19 +171,18 @@ function TestimonialsSection() {
         whileInView="visible"
         viewport={{ once: true, amount: 0.2 }}
       >
-        <SectionTitle
-          center
-          inverted
-          eyebrow="Client experiences"
-          title="Trusted for Quality. Remembered for Craftsmanship."
-          text="What clients and design professionals say about working with Moulded Surface."
-        />
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="eyebrow">Client experiences</p>
+          <h2 className="font-display text-2xl leading-tight text-white sm:text-3xl">
+            Trusted for Quality. Remembered for Craftsmanship.
+          </h2>
+        </div>
 
-        <div className="mx-auto mt-12 max-w-4xl">
-          <div className="relative min-h-[330px] overflow-hidden rounded-3xl border border-white/10 bg-white/[0.06] p-7 shadow-2xl backdrop-blur sm:min-h-[300px] sm:p-10">
+        <div className="mx-auto mt-6 max-w-3xl">
+          <div className="relative min-h-[250px] overflow-hidden rounded-3xl border border-white/10 bg-white/[0.06] p-6 shadow-xl backdrop-blur sm:min-h-[230px] sm:p-7">
             <Quote
-              className="absolute right-8 top-7 text-brand-500/30"
-              size={64}
+              className="absolute right-6 top-5 text-brand-500/25"
+              size={44}
             />
             <AnimatePresence mode="wait">
               <motion.figure
@@ -203,11 +202,11 @@ function TestimonialsSection() {
                     <Star key={index} size={18} fill="currentColor" />
                   ))}
                 </div>
-                <blockquote className="mt-6 max-w-3xl font-display text-xl leading-9 text-zinc-100 sm:text-2xl sm:leading-10">
+                <blockquote className="mt-4 max-w-2xl pr-6 font-display text-lg leading-7 text-zinc-100 sm:text-xl sm:leading-8">
                   “{testimonials[active].quote}”
                 </blockquote>
-                <figcaption className="mt-7">
-                  <p className="text-lg font-bold">
+                <figcaption className="mt-5">
+                  <p className="font-bold">
                     {testimonials[active].name}
                   </p>
                   <p className="mt-1 text-sm text-zinc-400">
@@ -217,11 +216,11 @@ function TestimonialsSection() {
               </motion.figure>
             </AnimatePresence>
 
-            <div className="absolute bottom-7 right-7 flex gap-2 sm:bottom-9 sm:right-9">
+            <div className="absolute bottom-6 right-6 flex gap-2 sm:bottom-7 sm:right-7">
               <button
                 type="button"
                 onClick={showPrevious}
-                className="grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-white/5 transition hover:border-brand-500 hover:bg-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                className="grid h-9 w-9 place-items-center rounded-full border border-white/15 bg-white/5 transition hover:border-brand-500 hover:bg-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500"
                 aria-label="Previous testimonial"
               >
                 <ChevronLeft size={20} />
@@ -229,7 +228,7 @@ function TestimonialsSection() {
               <button
                 type="button"
                 onClick={showNext}
-                className="grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-white/5 transition hover:border-brand-500 hover:bg-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                className="grid h-9 w-9 place-items-center rounded-full border border-white/15 bg-white/5 transition hover:border-brand-500 hover:bg-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500"
                 aria-label="Next testimonial"
               >
                 <ChevronRight size={20} />
@@ -237,7 +236,7 @@ function TestimonialsSection() {
             </div>
           </div>
 
-          <div className="mt-6 flex justify-center gap-2">
+          <div className="mt-4 flex justify-center gap-2">
             {testimonials.map((testimonial, index) => (
               <button
                 key={testimonial.name}
@@ -381,30 +380,40 @@ export default function Home() {
             eyebrow="Applications"
             title="Elevating Spaces. Enhancing Experiences."
           />
-          <motion.div
-            className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5"
-            variants={stagger}
-          >
-            {applications.map((a) => (
-              <motion.div
-                className="group relative overflow-hidden rounded-2xl"
-                key={a.title}
-                variants={itemReveal}
-                whileHover={{ y: -6 }}
-              >
-                <img
-                  src={a.image}
-                  alt={a.title}
-                  loading="lazy"
-                  className="h-56 w-full object-cover transition duration-500 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
-                <h3 className="absolute bottom-0 p-5 font-sans text-base font-semibold text-white">
-                  {a.title}
-                </h3>
-              </motion.div>
-            ))}
-          </motion.div>
+          <div className="mt-12 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)]">
+            <div className="application-marquee-track flex w-max gap-5 py-2">
+              {[0, 1].map((copy) => (
+                <div
+                  key={copy}
+                  className="flex gap-5"
+                  aria-hidden={copy === 1 ? "true" : undefined}
+                >
+                  {applications.map((application) => (
+                    <motion.article
+                      className="group relative h-56 w-[78vw] shrink-0 overflow-hidden rounded-2xl sm:w-[280px] md:w-[300px] lg:w-[calc((100vw-7.75rem)/4)] xl:w-[289px]"
+                      key={`${copy}-${application.title}`}
+                      whileHover={{ y: -8 }}
+                      transition={{ duration: 0.25, ease: "easeOut" }}
+                    >
+                      <img
+                        src={application.thumbnail}
+                        alt={application.title}
+                        loading="lazy"
+                        decoding="async"
+                        width="640"
+                        height="480"
+                        className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
+                      <h3 className="absolute bottom-0 p-5 font-sans text-base font-semibold text-white">
+                        {application.title}
+                      </h3>
+                    </motion.article>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
           <div className="mt-10 text-center">
             <Link to="/applications" className="btn-primary">
               View all applications <ArrowRight size={17} />
@@ -447,7 +456,7 @@ export default function Home() {
           </motion.div>
         </motion.div>
       </section>
-      <section className="section-pad bg-white">
+      <section className="bg-white pb-6 pt-16 sm:pb-8 sm:pt-20 lg:pb-8 lg:pt-24">
         <motion.div
           className="container-shell"
           variants={reveal}
@@ -481,7 +490,7 @@ export default function Home() {
           </div>
         </motion.div>
       </section>
-      <section className="section-pad">
+      <section className="pb-16 pt-6 sm:pb-20 sm:pt-8 lg:pb-24 lg:pt-8">
         <motion.div
           className="container-shell"
           variants={reveal}
@@ -541,36 +550,6 @@ export default function Home() {
                 </motion.div>
               );
             })}
-          </motion.div>
-        </motion.div>
-      </section>
-      <section className="section-pad bg-zinc-50">
-        <motion.div
-          className="container-shell"
-          variants={reveal}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
-        >
-          <SectionTitle
-            center
-            eyebrow="Industries we serve"
-            title="Built for Every Industry. Crafted for Excellence."
-          />
-          <motion.div
-            className="mt-12 grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5"
-            variants={stagger}
-          >
-            {industries.map((x) => (
-              <motion.div
-                className="card grid min-h-32 place-items-center p-5 text-center"
-                key={x}
-                variants={itemReveal}
-                whileHover={{ y: -5 }}
-              >
-                <span className="font-semibold">{x}</span>
-              </motion.div>
-            ))}
           </motion.div>
         </motion.div>
       </section>

@@ -1,6 +1,5 @@
 import {
   ArrowRight,
-  Award,
   CheckCircle2,
   Clock3,
   Factory,
@@ -135,44 +134,6 @@ const applications = [
   "Hotel and restaurant interiors",
   "TV units and custom storage",
   "Decorative articles, sculptures and idols",
-];
-
-const industries = [
-  "Residential interiors",
-  "Corporate offices",
-  "Hotels and restaurants",
-  "Hospitals and healthcare",
-  "Retail stores and showrooms",
-  "Educational institutes",
-  "Luxury villas",
-  "Architect and designer projects",
-];
-
-const processSteps = [
-  {
-    number: "01",
-    title: "Consultation",
-    description:
-      "We understand your requirements, project scope, measurements, preferred finish and functional expectations.",
-  },
-  {
-    number: "02",
-    title: "Design & Planning",
-    description:
-      "Our team evaluates layouts, material options, technical details and fabrication possibilities before production.",
-  },
-  {
-    number: "03",
-    title: "Manufacturing",
-    description:
-      "The approved design is fabricated using modern machinery, skilled craftsmanship and controlled quality checks.",
-  },
-  {
-    number: "04",
-    title: "Installation",
-    description:
-      "Our installation team completes the final fitting, alignment, joint finishing and site handover.",
-  },
 ];
 
 const statistics = [
@@ -523,114 +484,6 @@ export default function About() {
       </section>
 
       {/* ------------------------------------------------------------------ */}
-      {/* Process – Light                                                    */}
-      {/* ------------------------------------------------------------------ */}
-
-      <section className="section-pad bg-zinc-50">
-        <motion.div
-          className="container-shell"
-          variants={sectionReveal}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
-        >
-          <div className="mx-auto max-w-3xl text-center">
-            <SectionTitle
-              center
-              eyebrow="Our process"
-              title="From concept to seamless installation"
-              text="A structured workflow helps us maintain design clarity, manufacturing accuracy and consistent project execution."
-            />
-          </div>
-
-          <motion.div
-            className="relative mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4"
-            variants={cardGroup}
-          >
-            {processSteps.map((step) => (
-              <motion.article
-                key={step.number}
-                variants={cardReveal}
-                whileHover={{ y: -6 }}
-                className="relative overflow-hidden rounded-3xl border border-zinc-200 bg-white p-7 shadow-sm transition-shadow hover:shadow-xl"
-              >
-                <div className="absolute inset-x-0 top-0 h-1 bg-brand-600" />
-
-                <span className="font-display text-5xl text-zinc-200">
-                  {step.number}
-                </span>
-
-                <h3 className="mt-5 font-display text-2xl text-zinc-950">
-                  {step.title}
-                </h3>
-
-                <p className="mt-3 text-sm leading-7 text-zinc-600">
-                  {step.description}
-                </p>
-              </motion.article>
-            ))}
-          </motion.div>
-        </motion.div>
-      </section>
-
-      {/* ------------------------------------------------------------------ */}
-      {/* Industries – Dark                                                  */}
-      {/* ------------------------------------------------------------------ */}
-
-      <section className="section-pad bg-zinc-950 text-white">
-        <motion.div
-          className="container-shell grid items-center gap-12 lg:grid-cols-2 lg:gap-16"
-          variants={sectionReveal}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
-        >
-          <div>
-            <p className="eyebrow text-brand-400">Industries we serve</p>
-
-            <h2 className="mt-4 font-display text-4xl leading-tight sm:text-5xl">
-              Built for different spaces. Crafted to one standard.
-            </h2>
-
-            <p className="mt-5 max-w-xl text-base leading-8 text-zinc-400">
-              Our custom manufacturing capabilities allow us to support
-              architects, designers, contractors, business owners and homeowners
-              across multiple project categories.
-            </p>
-
-            <motion.div
-              className="mt-8 grid gap-3 sm:grid-cols-2"
-              variants={cardGroup}
-            >
-              {industries.map((industry) => (
-                <motion.div
-                  key={industry}
-                  variants={cardReveal}
-                  whileHover={{ x: 4 }}
-                  className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-4"
-                >
-                  <CheckCircle2 size={18} className="shrink-0 text-brand-500" />
-
-                  <span className="text-sm font-medium text-zinc-200">
-                    {industry}
-                  </span>
-                </motion.div>
-              ))}
-            </motion.div>
-          </div>
-
-          <div className="overflow-hidden rounded-[2rem]">
-            <img
-              src="/images/about-installation.png"
-              alt="Professional solid-surface installation in a premium interior"
-              className="aspect-[4/3] h-full w-full object-cover"
-              loading="lazy"
-            />
-          </div>
-        </motion.div>
-      </section>
-
-      {/* ------------------------------------------------------------------ */}
       {/* Leadership – Light Gray                                            */}
       {/* ------------------------------------------------------------------ */}
 
@@ -761,52 +614,6 @@ export default function About() {
         </motion.div>
       </section>
 
-      {/* ------------------------------------------------------------------ */}
-      {/* Promise – White                                                    */}
-      {/* ------------------------------------------------------------------ */}
-
-      <section className="section-pad bg-white">
-        <motion.div
-          className="container-shell"
-          variants={sectionReveal}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-        >
-          <div className="rounded-[2rem] border border-zinc-200 bg-zinc-50 px-6 py-12 sm:px-10 lg:px-14">
-            <div className="grid items-center gap-10 lg:grid-cols-[1fr_auto]">
-              <div className="max-w-3xl">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">
-                  <Award size={24} />
-                </div>
-
-                <p className="eyebrow mt-6">Our promise</p>
-
-                <h2 className="mt-4 font-display text-4xl leading-tight text-zinc-950 sm:text-5xl">
-                  Surfaces that reflect quality, elegance and durability
-                </h2>
-
-                <p className="mt-5 text-base leading-8 text-zinc-600 sm:text-lg">
-                  We are committed to delivering carefully manufactured
-                  solid-surface solutions that improve the appearance,
-                  functionality and long-term usability of every space.
-                </p>
-              </div>
-
-              <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
-                <Link to="/contact" className="btn-primary justify-center">
-                  Get a free quote
-                  <ArrowRight size={17} />
-                </Link>
-
-                <Link to="/products" className="btn-secondary justify-center">
-                  Explore collections
-                </Link>
-              </div>
-            </div>
-          </div>
-        </motion.div>
-      </section>
     </>
   );
 }

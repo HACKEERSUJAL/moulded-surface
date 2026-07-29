@@ -4,6 +4,7 @@ import { useState } from "react";
 import { FaFacebookF, FaInstagram } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import { Link, NavLink, Outlet } from "react-router-dom";
+import { products } from "../data/site";
 import FloatingActions from "./FloatingActions";
 import PageLoader from "./PageLoader";
 const links = [
@@ -11,7 +12,7 @@ const links = [
   ["About", "/about"],
   ["Products", "/products"],
   ["Applications", "/applications"],
-  ["Contact", "/contact"],
+  ["Contact Us", "/contact"],
 ];
 export default function Layout() {
   const [open, setOpen] = useState(false);
@@ -171,19 +172,23 @@ export default function Layout() {
           </div>
           <div>
             <h3 className="font-sans text-sm font-bold uppercase tracking-wider text-white">
-              Solutions
+              Products
             </h3>
             <div className="mt-4 grid gap-2 text-sm">
-              <span>Corian Furniture</span>
-              <span>Reception Counters</span>
-              <span>Kitchen Countertops</span>
-              <span>Wall Cladding</span>
-              <span>Custom Fabrication</span>
+              {products.map((product) => (
+                <Link
+                  key={product.slug}
+                  to={`/products#${product.slug}`}
+                  className="transition hover:text-white"
+                >
+                  {product.title}
+                </Link>
+              ))}
             </div>
           </div>
           <div>
             <h3 className="font-sans text-sm font-bold uppercase tracking-wider text-white">
-              Get in touch
+              Contact Us
             </h3>
             <p className="mt-4 text-sm text-zinc-400">
               Ahmedabad, Gujarat, India
