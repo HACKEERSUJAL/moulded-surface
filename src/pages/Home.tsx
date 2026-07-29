@@ -1,48 +1,299 @@
 import {
   ArrowRight,
   Check,
+  ChevronLeft,
+  ChevronRight,
   Factory,
   PenTool,
+  Quote,
   ShieldCheck,
   Sparkles,
+  Star,
   Wrench,
 } from "lucide-react";
+import {
+  AnimatePresence,
+  motion,
+  useInView,
+  useReducedMotion,
+  type Variants,
+} from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import SectionTitle from "../components/SectionTitle";
 import { applications, benefits, industries, products } from "../data/site";
-export default function Home() {
+
+const heroSlides = [
+  {
+    image: "/images/slider-2.png",
+    alt: "Luxury kitchen with a seamless moulded solid-surface island",
+  },
+  {
+    image: "/images/slider-3.png",
+    alt: "Premium interior featuring custom moulded surface craftsmanship",
+  },
+  {
+    image: "/images/slider-4.png",
+    alt: "Modern interior with elegant solid-surface detailing",
+  },
+];
+
+const testimonials = [
+  {
+    name: "Rakesh Mehta",
+    role: "Architect",
+    quote:
+      "The finishing quality and attention to detail were excellent. The custom reception counter became the highlight of the entire office.",
+  },
+  {
+    name: "Priya Shah",
+    role: "Homeowner",
+    quote:
+      "The team guided us through every material and design decision. Our seamless kitchen surface looks beautiful and is very easy to maintain.",
+  },
+  {
+    name: "Amit Patel",
+    role: "Business Owner",
+    quote:
+      "From measurement to installation, the process was professional and well managed. The result feels premium, durable and made for our space.",
+  },
+  {
+    name: "Neha Desai",
+    role: "Interior Designer",
+    quote:
+      "Moulded Surface is dependable for custom fabrication. Their precision, material knowledge and execution support make complex designs achievable.",
+  },
+];
+
+const reveal: Variants = {
+  hidden: { y: 24 },
+  visible: {
+    y: 0,
+    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+  },
+};
+
+const stagger: Variants = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.08 } },
+};
+
+const itemReveal: Variants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+  },
+};
+
+function AnimatedCounter({ value, label }: { value: number; label: string }) {
+  const counterRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(counterRef, { once: true, margin: "-60px" });
+  const reduceMotion = useReducedMotion();
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    if (!isInView) return;
+    if (reduceMotion) return;
+
+    let frameId = 0;
+    let startTime: number | undefined;
+    const duration = 1300;
+
+    const updateCount = (time: number) => {
+      startTime ??= time;
+      const progress = Math.min((time - startTime) / duration, 1);
+      const easedProgress = 1 - Math.pow(1 - progress, 3);
+      setCount(Math.round(value * easedProgress));
+
+      if (progress < 1) frameId = window.requestAnimationFrame(updateCount);
+    };
+
+    frameId = window.requestAnimationFrame(updateCount);
+    return () => window.cancelAnimationFrame(frameId);
+  }, [isInView, reduceMotion, value]);
+
   return (
-    <>
-      <section className="relative min-h-[680px] overflow-hidden bg-black text-white">
-        <img
-          src="/images/hero-reception.png"
-          alt="Premium curved solid surface reception counter"
-          className="absolute inset-0 h-full w-full object-cover object-center opacity-75"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/75 to-transparent" />
-        <div className="container-shell relative flex min-h-[680px] items-center py-24">
-          <div className="max-w-3xl">
-            <p className="eyebrow">Premium solid surface manufacturing</p>
-            <h1 className="text-4xl leading-[1.06] sm:text-6xl lg:text-7xl">
-              Premium Corian® Solid Surface Furniture & Interior Solutions
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-8 text-zinc-200">
-              Crafting elegant, seamless and durable solid surface products for
-              modern residential, commercial, hospitality and healthcare spaces.
-            </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <Link to="/products" className="btn-primary">
-                Explore Collection <ArrowRight size={17} />
-              </Link>
-              <Link to="/contact" className="btn-secondary">
-                Get a Free Quote <ArrowRight size={17} />
-              </Link>
+    <motion.div
+      ref={counterRef}
+      variants={itemReveal}
+      className="rounded-2xl border border-zinc-200 bg-white px-4 py-6 text-center shadow-sm"
+    >
+      <motion.div
+        initial={{ opacity: 0.3, scale: 0.75 }}
+        animate={isInView ? { opacity: 1, scale: 1 } : undefined}
+        transition={{ duration: 0.45, ease: "easeOut" }}
+        className="font-display text-4xl font-bold text-brand-600 sm:text-5xl"
+      >
+        {reduceMotion && isInView ? value : count}
+      </motion.div>
+      <p className="mt-2 text-xs font-semibold uppercase tracking-[0.14em] text-zinc-500">
+        {label}
+      </p>
+      <motion.div
+        className="mx-auto mt-4 h-0.5 bg-brand-500"
+        initial={{ width: 0 }}
+        animate={isInView ? { width: 36 } : undefined}
+        transition={{ duration: 0.6, delay: 0.15 }}
+      />
+    </motion.div>
+  );
+}
+
+function TestimonialsSection() {
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setActive((current) => (current + 1) % testimonials.length);
+    }, 5500);
+
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const showPrevious = () => {
+    setActive((current) =>
+      current === 0 ? testimonials.length - 1 : current - 1,
+    );
+  };
+
+  const showNext = () => {
+    setActive((current) => (current + 1) % testimonials.length);
+  };
+
+  return (
+    <section className="bg-zinc-950 py-10 text-white sm:py-12">
+      <motion.div
+        className="container-shell"
+        variants={reveal}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+      >
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="eyebrow">Client experiences</p>
+          <h2 className="font-display text-2xl leading-tight text-white sm:text-3xl">
+            Trusted for Quality. Remembered for Craftsmanship.
+          </h2>
+        </div>
+
+        <div className="mx-auto mt-6 max-w-3xl">
+          <div className="relative min-h-[250px] overflow-hidden rounded-3xl border border-white/10 bg-white/[0.06] p-6 shadow-xl backdrop-blur sm:min-h-[230px] sm:p-7">
+            <Quote
+              className="absolute right-6 top-5 text-brand-500/25"
+              size={44}
+            />
+            <AnimatePresence mode="wait">
+              <motion.figure
+                key={active}
+                initial={{ opacity: 0, x: 30 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -30 }}
+                transition={{ duration: 0.4, ease: "easeOut" }}
+                className="relative"
+                aria-live="polite"
+              >
+                <div
+                  className="flex gap-1 text-brand-500"
+                  aria-label="5 out of 5 stars"
+                >
+                  {Array.from({ length: 5 }).map((_, index) => (
+                    <Star key={index} size={18} fill="currentColor" />
+                  ))}
+                </div>
+                <blockquote className="mt-4 max-w-2xl pr-6 font-display text-lg leading-7 text-zinc-100 sm:text-xl sm:leading-8">
+                  “{testimonials[active].quote}”
+                </blockquote>
+                <figcaption className="mt-5">
+                  <p className="font-bold">
+                    {testimonials[active].name}
+                  </p>
+                  <p className="mt-1 text-sm text-zinc-400">
+                    {testimonials[active].role}
+                  </p>
+                </figcaption>
+              </motion.figure>
+            </AnimatePresence>
+
+            <div className="absolute bottom-6 right-6 flex gap-2 sm:bottom-7 sm:right-7">
+              <button
+                type="button"
+                onClick={showPrevious}
+                className="grid h-9 w-9 place-items-center rounded-full border border-white/15 bg-white/5 transition hover:border-brand-500 hover:bg-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                aria-label="Previous testimonial"
+              >
+                <ChevronLeft size={20} />
+              </button>
+              <button
+                type="button"
+                onClick={showNext}
+                className="grid h-9 w-9 place-items-center rounded-full border border-white/15 bg-white/5 transition hover:border-brand-500 hover:bg-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                aria-label="Next testimonial"
+              >
+                <ChevronRight size={20} />
+              </button>
             </div>
           </div>
+
+          <div className="mt-4 flex justify-center gap-2">
+            {testimonials.map((testimonial, index) => (
+              <button
+                key={testimonial.name}
+                type="button"
+                onClick={() => setActive(index)}
+                className={`h-2 rounded-full transition-all ${
+                  index === active ? "w-8 bg-brand-500" : "w-2 bg-white/25"
+                }`}
+                aria-label={`Show testimonial ${index + 1}`}
+                aria-current={index === active ? "true" : undefined}
+              />
+            ))}
+          </div>
         </div>
+      </motion.div>
+    </section>
+  );
+}
+
+export default function Home() {
+  const [activeHeroSlide, setActiveHeroSlide] = useState(0);
+
+  useEffect(() => {
+    if (heroSlides.length <= 1) return;
+
+    const timer = window.setInterval(() => {
+      setActiveHeroSlide((current) => (current + 1) % heroSlides.length);
+    }, 3500);
+
+    return () => window.clearInterval(timer);
+  }, []);
+
+  return (
+    <>
+      <section className="relative aspect-[1884/834] min-h-[220px] w-full overflow-hidden bg-black">
+        <AnimatePresence initial={false}>
+          <motion.img
+            key={heroSlides[activeHeroSlide].image}
+            src={heroSlides[activeHeroSlide].image}
+            alt={heroSlides[activeHeroSlide].alt}
+            loading="eager"
+            initial={{ opacity: 0, scale: 1.04, x: 35 }}
+            animate={{ opacity: 1, scale: 1, x: 0 }}
+            exit={{ opacity: 0, scale: 1.02, x: -35 }}
+            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute inset-0 h-full w-full object-contain object-center"
+          />
+        </AnimatePresence>
       </section>
-      <section className="section-pad">
-        <div className="container-shell grid items-center gap-12 lg:grid-cols-[.9fr_1.1fr]">
+      <section className="bg-white pb-16 pt-8 sm:pb-20 sm:pt-10 lg:pb-24 lg:pt-12">
+        <motion.div
+          className="container-shell grid items-center gap-12 lg:grid-cols-[.9fr_1.1fr]"
+          variants={reveal}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+        >
           <img
             src="/images/about-vanity.png"
             alt="Solid surface vanity"
@@ -54,91 +305,137 @@ export default function Home() {
               title="Crafting Excellence in Every Surface"
               text="We manufacture high-quality Corian® and solid surface products that combine aesthetics, hygiene and functionality. Advanced fabrication and careful finishing allow us to deliver distinctive, made-to-measure solutions."
             />
-            <div className="mt-8 grid gap-3 sm:grid-cols-2">
+            <motion.div
+              className="mt-8 grid gap-3 sm:grid-cols-2"
+              variants={stagger}
+            >
               {benefits.map((x) => (
-                <div
+                <motion.div
                   className="flex items-center gap-3 rounded-xl border border-zinc-200 p-4"
                   key={x}
+                  variants={itemReveal}
+                  whileHover={{ x: 4 }}
                 >
                   <Check className="text-brand-600" size={18} />
                   <span className="text-sm font-medium">{x}</span>
-                </div>
+                </motion.div>
               ))}
-            </div>
+            </motion.div>
           </div>
-        </div>
+        </motion.div>
       </section>
       <section className="section-pad bg-zinc-50">
-        <div className="container-shell">
+        <motion.div
+          className="container-shell"
+          variants={reveal}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+        >
           <SectionTitle
             center
             eyebrow="Product range"
             title="Premium Solid Surface Collections"
             text="A versatile palette of understated solids, mineral patterns, luminous textures and artistic custom forms."
           />
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <motion.div
+            className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
+            variants={stagger}
+          >
             {products.map((p) => (
-              <Link
-                to="/products"
+              <motion.div
                 key={p.title}
-                className="card overflow-hidden"
+                variants={itemReveal}
+                whileHover={{ y: -6 }}
               >
-                <img
-                  src={p.image}
-                  alt={p.title}
-                  className="h-56 w-full object-cover"
-                />
-                <div className="p-5">
-                  <h3 className="text-xl">{p.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-zinc-600">
-                    {p.text}
-                  </p>
-                </div>
-              </Link>
+                <Link to="/products" className="card block overflow-hidden">
+                  <img
+                    src={p.image}
+                    alt={p.title}
+                    loading="lazy"
+                    className="h-56 w-full object-cover"
+                  />
+                  <div className="p-5">
+                    <h3 className="text-xl">{p.title}</h3>
+                    <p className="mt-2 text-sm leading-6 text-zinc-600">
+                      {p.text}
+                    </p>
+                  </div>
+                </Link>
+              </motion.div>
             ))}
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       </section>
       <section className="section-pad">
-        <div className="container-shell">
+        <motion.div
+          className="container-shell"
+          variants={reveal}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+        >
           <SectionTitle
             center
             eyebrow="Applications"
             title="Elevating Spaces. Enhancing Experiences."
           />
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
-            {applications.map((a) => (
-              <div
-                className="group relative overflow-hidden rounded-2xl"
-                key={a.title}
-              >
-                <img
-                  src={a.image}
-                  alt={a.title}
-                  className="h-56 w-full object-cover transition duration-500 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
-                <h3 className="absolute bottom-0 p-5 font-sans text-base font-semibold text-white">
-                  {a.title}
-                </h3>
-              </div>
-            ))}
+          <div className="mt-12 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)]">
+            <div className="application-marquee-track flex w-max gap-5 py-2">
+              {[0, 1].map((copy) => (
+                <div
+                  key={copy}
+                  className="flex gap-5"
+                  aria-hidden={copy === 1 ? "true" : undefined}
+                >
+                  {applications.map((application) => (
+                    <motion.article
+                      className="group relative h-56 w-[78vw] shrink-0 overflow-hidden rounded-2xl sm:w-[280px] md:w-[300px] lg:w-[calc((100vw-7.75rem)/4)] xl:w-[289px]"
+                      key={`${copy}-${application.title}`}
+                      whileHover={{ y: -8 }}
+                      transition={{ duration: 0.25, ease: "easeOut" }}
+                    >
+                      <img
+                        src={application.thumbnail}
+                        alt={application.title}
+                        loading="lazy"
+                        decoding="async"
+                        width="640"
+                        height="480"
+                        className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
+                      <h3 className="absolute bottom-0 p-5 font-sans text-base font-semibold text-white">
+                        {application.title}
+                      </h3>
+                    </motion.article>
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
           <div className="mt-10 text-center">
             <Link to="/applications" className="btn-primary">
               View all applications <ArrowRight size={17} />
             </Link>
           </div>
-        </div>
+        </motion.div>
       </section>
       <section className="bg-zinc-950 text-white">
-        <div className="container-shell grid gap-10 py-16 lg:grid-cols-[.8fr_1.2fr]">
+        <motion.div
+          className="container-shell grid gap-10 py-16 lg:grid-cols-[.8fr_1.2fr]"
+          variants={reveal}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+        >
           <SectionTitle
+            inverted
             eyebrow="Why Moulded Surface"
             title="Engineered for perfection. Designed for life."
             text="Reliable performance, seamless beauty and project support from first concept to final installation."
           />
-          <div className="grid gap-4 sm:grid-cols-2">
+          <motion.div className="grid gap-4 sm:grid-cols-2" variants={stagger}>
             {[
               "Customized Manufacturing",
               "Seamless Joint Technology",
@@ -147,22 +444,69 @@ export default function Home() {
               "Easy Maintenance",
               "Long-Lasting Durability",
             ].map((x) => (
-              <div key={x} className="flex gap-3 border-b border-white/10 pb-4">
+              <motion.div
+                key={x}
+                className="flex gap-3 border-b border-white/10 pb-4"
+                variants={itemReveal}
+              >
                 <ShieldCheck className="shrink-0 text-brand-500" />
                 <span>{x}</span>
-              </div>
+              </motion.div>
             ))}
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       </section>
-      <section className="section-pad">
-        <div className="container-shell">
+      <section className="bg-white pb-6 pt-16 sm:pb-8 sm:pt-20 lg:pb-8 lg:pt-24">
+        <motion.div
+          className="container-shell"
+          variants={reveal}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+        >
+          <div className="grid items-center gap-8 rounded-3xl border border-zinc-200 bg-zinc-50 p-6 shadow-sm sm:p-8 lg:grid-cols-[0.7fr_1.3fr] lg:p-10">
+            <div>
+              <p className="eyebrow">At a glance</p>
+              <h2 className="text-3xl leading-tight sm:text-4xl">
+                One expert partner. Many surface possibilities.
+              </h2>
+              <p className="mt-4 max-w-md leading-7 text-zinc-600">
+                Explore a complete range of materials and made-to-measure
+                solutions for residential and commercial spaces.
+              </p>
+            </div>
+            <motion.div
+              className="grid grid-cols-2 gap-3 sm:gap-4"
+              variants={stagger}
+            >
+              <AnimatedCounter value={products.length} label="Collections" />
+              <AnimatedCounter
+                value={applications.length}
+                label="Applications"
+              />
+              <AnimatedCounter value={industries.length} label="Industries" />
+              <AnimatedCounter value={benefits.length} label="Advantages" />
+            </motion.div>
+          </div>
+        </motion.div>
+      </section>
+      <section className="pb-16 pt-6 sm:pb-20 sm:pt-8 lg:pb-24 lg:pt-8">
+        <motion.div
+          className="container-shell"
+          variants={reveal}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+        >
           <SectionTitle
             center
             eyebrow="Our process"
             title="From Concept to Seamless Creation"
           />
-          <div className="mt-14 grid gap-6 md:grid-cols-4">
+          <motion.div
+            className="mt-14 grid gap-6 md:grid-cols-4"
+            variants={stagger}
+          >
             {[
               [
                 Sparkles,
@@ -187,7 +531,12 @@ export default function Home() {
             ].map(([Icon, t, d], i) => {
               const C = Icon as typeof Sparkles;
               return (
-                <div className="card p-6" key={t as string}>
+                <motion.div
+                  className="card p-6"
+                  key={t as string}
+                  variants={itemReveal}
+                  whileHover={{ y: -6 }}
+                >
                   <div className="flex items-center justify-between">
                     <C className="text-brand-600" />
                     <span className="text-4xl font-display text-zinc-200">
@@ -198,33 +547,21 @@ export default function Home() {
                   <p className="mt-3 text-sm leading-6 text-zinc-600">
                     {d as string}
                   </p>
-                </div>
+                </motion.div>
               );
             })}
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       </section>
-      <section className="section-pad bg-zinc-50">
-        <div className="container-shell">
-          <SectionTitle
-            center
-            eyebrow="Industries we serve"
-            title="Built for Every Industry. Crafted for Excellence."
-          />
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
-            {industries.map((x) => (
-              <div
-                className="card grid min-h-32 place-items-center p-5 text-center"
-                key={x}
-              >
-                <span className="font-semibold">{x}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <TestimonialsSection />
       <section className="section-pad">
-        <div className="container-shell">
+        <motion.div
+          className="container-shell"
+          variants={reveal}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+        >
           <div className="relative overflow-hidden rounded-3xl bg-zinc-950 p-8 text-white sm:p-12 lg:p-16">
             <img
               src="/images/cta-vanity.png"
@@ -246,7 +583,7 @@ export default function Home() {
               </Link>
             </div>
           </div>
-        </div>
+        </motion.div>
       </section>
     </>
   );

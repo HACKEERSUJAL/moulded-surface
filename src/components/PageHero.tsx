@@ -1,4 +1,5 @@
 import { ChevronRight } from "lucide-react";
+import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 
 type PageHeroProps = {
@@ -7,7 +8,7 @@ type PageHeroProps = {
   image?: string;
 };
 
-const DEFAULT_HERO_IMAGE = "/images/page-hero.jpg";
+const DEFAULT_HERO_IMAGE = "/images/hero-reception.png";
 
 export default function PageHero({
   title,
@@ -20,10 +21,10 @@ export default function PageHero({
     <section
       className="
         relative isolate flex
-        min-h-[280px] items-center justify-center
+        min-h-[220px] items-center justify-center
         overflow-hidden bg-zinc-950
-        sm:min-h-[330px]
-        lg:min-h-[410px]
+        sm:min-h-[260px]
+        lg:min-h-[300px]
       "
       aria-labelledby="page-hero-title"
     >
@@ -32,6 +33,7 @@ export default function PageHero({
         src={image}
         alt=""
         aria-hidden="true"
+        loading="eager"
         className="absolute inset-0 h-full w-full object-cover object-center"
       />
 
@@ -42,7 +44,12 @@ export default function PageHero({
       <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/10 to-black/35" />
 
       {/* Hero content */}
-      <div className="container-shell relative z-10 px-4 text-center">
+      <motion.div
+        className="container-shell relative z-10 px-4 text-center"
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+      >
         <h1
           id="page-hero-title"
           className="
@@ -75,7 +82,7 @@ export default function PageHero({
 
           <span className="text-white/90">{breadcrumbTitle}</span>
         </nav>
-      </div>
+      </motion.div>
     </section>
   );
 }
